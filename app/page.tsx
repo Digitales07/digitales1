@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://www.digitales.pk/#organization",
   name: "Digitales",
   url: "https://www.digitales.pk",
   logo: "https://www.digitales.pk/digitales-logo.png",

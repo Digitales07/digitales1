@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">Capabilities</h3>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">Capabilities</p>
             <ul className="mt-5 space-y-3">
               <li><Link href="/about" className="font-body text-sm transition hover:text-gold">About</Link></li>
               <li><Link href="/services" className="font-body text-sm transition hover:text-gold">Services</Link></li>
@@ -65,7 +65,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">Resources</h3>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">Resources</p>
             <ul className="mt-5 space-y-3">
               <li><Link href="/relief-os" className="font-body text-sm transition hover:text-gold">Relief OS</Link></li>
               <li><Link href="/dartx" className="font-body text-sm transition hover:text-gold">DartX</Link></li>
@@ -76,7 +76,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">Newsletter</h3>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">Newsletter</p>
             <p className="mt-5 font-body text-sm leading-relaxed">Get the latest digital insights delivered to your inbox.</p>
             <NewsletterForm />
           </div>
