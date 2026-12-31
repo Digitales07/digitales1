@@ -14,7 +14,7 @@ export default function Footer() {
             <Link href="/" aria-label="Digitales home" className="inline-block">
               <Image
                 src="/Digitales logo.png"
-                alt="Digitales"
+                alt=""
                 width={150}
                 height={45}
                 className="h-10 w-auto sm:h-12"
@@ -83,7 +83,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 border-t border-white/[0.06] pt-7 text-center font-body text-xs text-muted/60">
-          © {new Date().getFullYear()} {SITE.name}. All rights reserved. Built with precision.  ·  A Future Vision Advertising Company.
+          © {new Date().getFullYear()} {SITE.name}. All rights reserved. Built with precision. A Future Vision Advertising Company.
         </div>
       </div>
     </footer>

@@ -7,6 +7,12 @@ import { usePathname } from "next/navigation";
 import { List, X, CaretDown } from "@phosphor-icons/react";
 import { NAV_LINKS, SERVICES } from "@/lib/site";
 
+// Logo alt text for the service pages whose SEO docs ask for their own.
+const LOGO_ALT: Record<string, string> = {
+  "/services/digital-media-buying": "Digitales – digital media buying agency",
+  "/services/digital-pr-influencer": "Digitales – digital PR and influencer marketing agency",
+};
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -44,7 +50,7 @@ export default function Navbar() {
         <Link href="/" aria-label="Digitales home" className="relative z-10 flex items-center">
           <Image
             src="/Digitales logo.png"
-            alt="Digitales"
+            alt={LOGO_ALT[pathname] ?? "Digitales"}
             width={150}
             height={45}
             priority

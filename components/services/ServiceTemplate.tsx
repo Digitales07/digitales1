@@ -23,10 +23,11 @@ type Rich = string | { text: string; links: InlineLinkSimple[] };
 type SectionImage = { src: string; alt: string };
 
 type SectionBlock = {
+  label?: string;
   heading: string;
   paragraphs: Rich[];
   bullets?: Rich[];
-  items?: { title: string; body: string }[];
+  items?: { title: string; body: Rich }[];
   photos?: SectionImage[];
 };
 
@@ -63,6 +64,8 @@ type ServiceContent = {
   // sections in that order; pages without it keep the original layout.
   eyebrow?: string;
   heroButtons?: { label: string; href: string }[];
+  // Photo for the side panel in the hero. With a photo the panel has no button of its own.
+  asideImage?: SectionImage;
   intro?: { heading: string; paragraphs: Rich[]; image?: SectionImage };
   servicesHeading?: string;
   servicesIntro?: string;
@@ -95,7 +98,7 @@ type ServiceContent = {
   industries?: { heading: string; items: string[] };
   toolsHeading?: string;
   faqs?: { heading: string; items: { q: string; a: Rich }[] };
-  schema?: { name: string; serviceType: string; description: string };
+  schema?: { name: string; serviceType: string; description: string; breadcrumb?: string };
   order?: string[];
 };
 
@@ -556,41 +559,194 @@ const serviceContent: Record<ServiceSlug, ServiceContent> = {
   },
   "digital-pr-influencer": {
     title: "Digital PR & Influencer",
-    headline: "Shape Perception. Build Authority. Own the Narrative.",
+    eyebrow: "Shape Perception. Build Authority. Own the Narrative.",
+    headline: "Digital PR Agency and Influencer Marketing That Makes Your Brand the Obvious Choice",
     answerParagraphs: [
-      "Digitales delivers high-impact digital PR and creator-led marketing strategies for ambitious brands seeking undeniable credibility, cultural relevance, and dominant media coverage. We secure top-tier press placements, orchestrate hyper-targeted influencer movements, protect corporate reputations, and position our clients as the definitive authorities in their fields across Pakistan, the UK, and the USA markets.",
-      "Navigating this complex trust landscape requires an international, highly nuanced approach. The media mechanics of securing high-tier thought leadership in London or New York differ vastly from driving mass-market behavioral shifts across Pakistan's rapidly expanding digital mainstream. At Digitales, we possess a deep, cross-border understanding of media psychology and creator economics. We know how to translate a corporate milestone into an unignorable journalistic angle, and we know exactly how to align a brand with digital creators who share genuine alignment with your target demographic.",
+      "Customers trust what journalists write and creators recommend far more than any ad you run. Digitales is a digital PR agency and influencer marketing team in Lahore, working with brands across Pakistan, the UK and the USA. We put your name in the publications your buyers read, in the feeds they scroll and in the answers they search for, so they trust you before they ever compare prices.",
     ],
-    answerLink: { phrase: "Digitales", href: "/" },
+    heroButtons: [
+      { label: "Start Building Authority", href: "/contact" },
+      { label: "See Our Work", href: "/portfolio" },
+    ],
+    asideImage: {
+      src: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=75",
+      alt: "Studio microphone ready for a podcast interview",
+    },
+    intro: {
+      heading: "Why PR and Influencer Marketing Work Better Together",
+      paragraphs: [
+        "Advertising tells people you are good. PR and creators prove it. A feature in a respected publication gives your brand credibility that money cannot buy directly. A recommendation from a creator people follow turns that credibility into clicks, sign-ups and sales.",
+        "Most brands buy these separately, from a PR firm that does not understand social and an influencer agency that does not understand media. Digitales runs both as one campaign. The story we pitch to journalists is the same story creators tell their audiences, and every placement is reused across your social channels and ads, so each rupee works more than once.",
+        "There is a search benefit too. Coverage on news and industry sites earns backlinks and brand mentions that lift your Google rankings and make AI assistants more likely to name your brand when customers ask for a recommendation.",
+      ],
+      image: {
+        src: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1600&q=80",
+        alt: "Team planning a PR and influencer campaign at a whiteboard",
+      },
+    },
     servicesTitle: "Our Services",
-    services: [
-      "Press Release Strategy, Writing & Distribution",
-      "Media Outreach & Journalist Relationship Management",
-      "Thought Leadership Content Creation",
-      "Influencer Campaign Strategy & Execution",
-      "Crisis Communication Planning & Management",
-      "Online Reputation Monitoring & Response",
+    services: [],
+    servicesHeading: "Our Digital PR and Influencer Marketing Services",
+    servicesIntro: "Six services that build trust, reach and protection, planned around one brand story.",
+    serviceItems: [
+      {
+        title: "Press Release Strategy, Writing & Distribution",
+        body: "News angles journalists actually want to cover, written by our team and sent to targeted outlets in your market, not blasted to a list nobody reads.",
+      },
+      {
+        title: "Media Outreach & Journalist Relationship Management",
+        body: "Personal pitches to editors, reporters and podcast hosts in your industry, and relationships that keep bringing coverage long after the first story.",
+      },
+      {
+        title: "Thought Leadership Content Creation",
+        body: "Bylined articles, expert commentary and LinkedIn content that make your founders and leaders the voices your industry quotes.",
+      },
+      {
+        title: "Influencer Campaign Strategy & Execution",
+        body: "Creator selection, briefs, contracts, content approval and reporting on Instagram, TikTok, YouTube and LinkedIn, from micro-influencers to household names.",
+      },
+      {
+        title: "Crisis Communication Planning & Management",
+        body: "Response plans, holding statements and spokesperson training prepared before you need them, and fast, calm action when a story breaks.",
+      },
+      {
+        title: "Online Reputation Monitoring & Response",
+        body: "We track brand mentions, reviews and social conversations, respond quickly, and push positive coverage to the top of your search results.",
+      },
     ],
+    servicesCta: true,
+    features: [
+      {
+        heading: "A Digital PR Agency That Earns Coverage Where Your Customers Look",
+        intro:
+          "As a PR agency, our job is simple: get your brand into the stories your customers already trust. We find the angle that makes your news worth covering, whether that is original data, a founder story, a product launch or expert comment on a trending topic, and we take it directly to the journalists who write for your market.",
+        bullets: [
+          "National and industry coverage: news sites, trade publications, podcasts and newsletters in Pakistan, the UK, the USA and the Gulf.",
+          "Data-led and reactive stories: surveys, reports and quick expert comment that journalists need on deadline.",
+          {
+            text: "Authority backlinks: links from high-authority news sites that strengthen your SEO.",
+            links: [{ phrase: "SEO", href: "/services/seo" }],
+          },
+          "Reported in business terms: placements, audience reach, referral traffic, backlinks and growth in branded searches.",
+        ],
+        image: {
+          src: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=80",
+          alt: "Rows of printed business newspapers",
+        },
+      },
+      {
+        heading: "Influencer Marketing That Drives Sales, Not Just Likes",
+        intro:
+          "Follower counts are easy to fake and easy to overpay for. Our influencer marketing starts with the audience, not the creator: who your customer is, who they genuinely listen to, and what it should cost to reach them. Then we build creator partnerships that feel like honest recommendations and track every sale they bring.",
+        bullets: [
+          "Creator vetting: audience location, real engagement, fake-follower checks and brand fit, before any money is spent.",
+          "The right mix: micro-influencers for trust and cost per result, bigger creators for reach and launches.",
+          {
+            text: "Content you can reuse: usage rights agreed upfront, so the best creator videos run as paid ads through our media buying team.",
+            links: [{ phrase: "media buying team", href: "/services/digital-media-buying" }],
+          },
+          "Tracked results: unique links, discount codes and UTM tracking on every creator, with clear #ad and paid-partnership disclosure.",
+        ],
+        image: {
+          src: "https://images.unsplash.com/photo-1612548403247-aa2873e9422d?auto=format&fit=crop&w=1600&q=80",
+          alt: "Camera set up to film creator content",
+        },
+      },
+    ],
+    // The doc's proof section ("Brands We Have Put in the Spotlight") is left out until the
+    // client supplies real results and publication logos.
     blocks: [
       {
-        heading: "What We Do",
+        heading: "The Validation Variable: Blending Classic PR with Digital Precision",
         paragraphs: [
-          "The Validation Variable: Blending Classic PR with Digital Precision.",
-          "The classic PR playbook isn’t dead - it’s just being reimagined. While many completely abandon the foundational, relationship-driven practices that built the industry, and traditional entities fail to grasp the mechanics of digital acceleration, Digitales operates firmly at the intersection of both worlds.",
-          "We understand that true market authority requires a dual approach. You cannot achieve dominant brand equity by choosing between traditional institutional credibility and digital velocity; you must master both.",
-          "Amplified by Modern Digital Acceleration",
-          "Once the foundational print and broadcast placements are secured, our digital engine takes over to maximize their value. We don't let a brilliant newspaper profile or TV appearance fade away after 24 hours. We translate that established credibility into lasting digital assets - re-architecting the coverage for top-tier digital newsrooms, high-authority online editorial features, and targeted creator networks.",
-          "By pairing the undeniable prestige of traditional press with advanced digital tracking, strategic link-building, and localized creator alignment, we ensure your offline authority fuels your online growth. This unified strategy turns public relations into an ironclad, cross-platform asset that protects your reputation, dominates search results, and scales your business.",
+          "People buy from brands they have heard of and that others vouch for. That validation used to come only from newspapers and word of mouth. Today it also comes from search results, creator feeds and the answers AI tools give.",
+          "We combine the craft of classic PR, which means strong stories, real journalist relationships and careful messaging, with the precision of digital: audience data, creator analytics and tracking on every placement. The result is attention that builds trust and can be measured.",
+        ],
+      },
+      {
+        label: "Amplified by Modern Digital Acceleration",
+        heading: "Why Brands Choose Digitales as Their PR Agency",
+        paragraphs: [],
+        items: [
+          {
+            title: "Cross-Border Media Reach",
+            body: "Teams in Pakistan, the UK and the USA, with media and creator networks in each market, so a story can travel beyond one country.",
+          },
+          {
+            title: "Creator Economics, Not Follower Counts",
+            body: "We pay for audience fit and results, and we negotiate rates, deliverables and usage rights so your budget goes further.",
+          },
+          {
+            title: "PR That Feeds SEO and AI Search",
+            body: "Every campaign is planned to earn links and brand mentions that support your SEO and your visibility in AI answers.",
+          },
+          {
+            title: "One Team for PR, Social and Paid",
+            body: {
+              text: "Coverage and creator content flow straight into your social media marketing and paid ads, with one plan and one report.",
+              links: [{ phrase: "social media marketing", href: "/services/social-media-marketing" }],
+            },
+          },
         ],
       },
     ],
-    ctaHeading: "Your Brand Deserves to Be Talked About - For the Right Reasons.",
+    process: {
+      heading: "How Our PR and Influencer Campaigns Work",
+      steps: [
+        "Discovery and audit: we review your current coverage, brand mentions, reviews and what your competitors are getting featured for.",
+        "Story and creator strategy: we define the angles, target publications and creator shortlist, with clear goals for each.",
+        "Outreach and onboarding: we pitch journalists, contract creators and approve every piece of content before it goes live.",
+        "Launch and amplify: coverage and creator posts go live, and we reuse the best of them across your social channels and ads.",
+        "Measure and report: a monthly report on placements, reach, backlinks, engagement, traffic and sales.",
+      ],
+    },
+    faqs: {
+      heading: "Digital PR and Influencer Marketing FAQs",
+      items: [
+        {
+          q: "What does a PR agency do?",
+          a: "A PR agency gets your brand talked about by the people your customers trust: journalists, editors, podcast hosts and industry voices. Digitales writes the stories, pitches the media, secures coverage and manages your reputation, so customers see you as the credible choice before they compare prices.",
+        },
+        {
+          q: "What is the difference between digital PR and traditional PR?",
+          a: "Traditional PR focuses on newspapers, TV and events. Digital PR earns coverage on news sites, blogs, podcasts and social platforms, where every mention can be tracked and many include a link to your website. We combine both, so you get credibility and measurable search value.",
+        },
+        {
+          q: "How does influencer marketing work?",
+          a: "We match your brand with creators whose audience fits your customer, agree the content and terms, approve every post, and track the results with unique links and discount codes. Good influencer marketing feels like a trusted recommendation, not an ad.",
+        },
+        {
+          q: "How much does influencer marketing cost in Pakistan?",
+          a: "Cost depends on the creators' size, the number of posts, the platforms and how long you want to reuse the content. Many brands start with a group of micro-influencers for strong trust at a lower cost. We share a clear quote after a strategy call.",
+        },
+        {
+          q: "Can you guarantee media coverage?",
+          a: "No honest PR agency can guarantee editorial coverage, because journalists decide what they publish. What we guarantee is a clear outreach plan, strong story angles and a monthly report on every pitch and every placement we secure.",
+        },
+        {
+          q: "Does digital PR help SEO?",
+          a: "Yes. Coverage on news and industry sites earns high-authority backlinks and brand mentions, which help your website rank in Google and make your brand more likely to be named in AI answers from tools such as ChatGPT and Google AI Overviews.",
+        },
+        {
+          q: "Do you run PR and influencer campaigns outside Pakistan?",
+          a: "Yes. We run digital PR and influencer marketing campaigns for brands in Pakistan, the UK, the USA and the Gulf, with media and creators chosen for each market.",
+        },
+      ],
+    },
+    schema: {
+      name: "Digital PR & Influencer Marketing",
+      serviceType: "Public relations and influencer marketing",
+      description:
+        "Digital PR agency and influencer marketing services from Digitales: press releases, media outreach, thought leadership, creator campaigns, crisis communication and online reputation management.",
+      breadcrumb: "Digital PR & Influencer Marketing",
+    },
+    ctaHeading: "Your Brand Deserves to Be Talked About – For the Right Reasons",
     ctaParagraphs: [
-      "In an over-saturated market, silence is the greatest threat to your business growth. If your target audience, industry peers, and the global media are not actively discussing your innovations, you are conceding your authority to competitors who are willing to command the spotlight. You have built a remarkable organization; now it is time to build the undeniable credibility that matches it.",
-      "Let us audit your current digital footprint, isolate the narrative angles your competitors are missing, and position your brand as the absolute authority in your industry.",
+      "Whether you need a PR agency to earn your first major feature, an influencer marketing campaign to launch a product, or a plan to protect your reputation, our team will show you where your next headline and your next customers will come from.",
     ],
-    ctaLabel: "Start Building Authority →",
+    ctaLabel: "Start Building Authority",
     ctaHref: "/contact",
+    order: ["intro", "services", "feature:0", "feature:1", "block:0", "block:1", "process", "faq"],
   },
   "web-app-development": {
     title: "Web & App Development",
@@ -713,9 +869,10 @@ const serviceSeoMetadata: Record<ServiceSlug, { title: string; description: stri
     ogTitle: "Digital Media Buying Agency in Pakistan | Google Ads & Meta Ads | Digitales",
   },
   "digital-pr-influencer": {
-    title: "Digital PR & Influencer Marketing for Brands | Digitales",
+    title: "PR Agency & Influencer Marketing in Pakistan | Digitales",
     description:
-      "Build brand awareness with influencer marketing strategies, creator partnerships, digital PR, and targeted campaigns that connect with your audience.",
+      "Digitales is a digital PR agency and influencer marketing team in Pakistan, the UK and USA. Press coverage, creator campaigns and a reputation that sells.",
+    ogTitle: "Digital PR Agency & Influencer Marketing | Digitales",
   },
   "web-app-development": {
     title: "Custom Web & Mobile App Development | Digitales",
@@ -897,7 +1054,7 @@ function buildSchema(slug: ServiceSlug, content: ServiceContent) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
         { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
-        { "@type": "ListItem", position: 3, name: content.title, item: url },
+        { "@type": "ListItem", position: 3, name: content.schema.breadcrumb ?? content.title, item: url },
       ],
     },
   ];
@@ -1106,7 +1263,7 @@ function OrderedSection({ id, index, content }: { id: string; index: number; con
     }
     return (
       <Section index={index}>
-        <SectionHeading title={block.heading} />
+        <SectionHeading title={block.heading} label={block.label} />
         {block.paragraphs.length || block.bullets ? (
           <div className="mx-auto mt-8 max-w-3xl">
             {block.paragraphs.length ? (
@@ -1120,11 +1277,11 @@ function OrderedSection({ id, index, content }: { id: string; index: number; con
           </div>
         ) : null}
         {block.items ? (
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className={`mt-10 grid gap-5 ${block.items.length === 4 ? "sm:grid-cols-2" : "md:grid-cols-3"}`}>
             {block.items.map((item) => (
               <article key={item.title} className="rounded-card border border-white/[0.08] bg-[#120D1B] p-6">
                 <h3 className="font-display text-lg font-semibold text-white">{item.title}</h3>
-                <p className="mt-3 font-body text-sm leading-[1.75] text-slate-300">{item.body}</p>
+                <p className="mt-3 font-body text-sm leading-[1.75] text-slate-300">{renderRich(item.body)}</p>
               </article>
             ))}
           </div>
@@ -1369,18 +1526,27 @@ export function ServiceTemplate({ slug }: { slug: ServiceSlug }) {
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-card border border-gold/25 bg-[#120D1B]/90 p-6 shadow-card-hover backdrop-blur">
-              <Sparkle size={22} weight="fill" className="text-gold" />
-              <p className="mt-4 font-display text-xl font-bold leading-tight text-white">
+            <div className="overflow-hidden rounded-card border border-gold/25 bg-[#120D1B]/90 shadow-card-hover backdrop-blur">
+              {content.asideImage ? (
+                <div className="relative aspect-[4/3]">
+                  <Image src={content.asideImage.src} alt={content.asideImage.alt} fill priority sizes="(min-width: 1024px) 340px, 100vw" className="object-cover" />
+                </div>
+              ) : null}
+              <div className="p-6">
+              {content.asideImage ? null : <Sparkle size={22} weight="fill" className="mb-4 text-gold" />}
+              <p className="font-display text-xl font-bold leading-tight text-white">
                 Ready to move from interest to action?
               </p>
               <p className="mt-3 font-body text-sm leading-[1.7] text-slate-300">
                 Start with a focused conversation about the outcome you need, the market you serve, and the fastest path to measurable progress.
               </p>
-              <Link href={content.ctaHref} className="btn-gold mt-6 w-full justify-center">
-                {content.ctaLabel}
-                <ArrowRight size={16} weight="bold" />
-              </Link>
+              {content.asideImage ? null : (
+                <Link href={content.ctaHref} className="btn-gold mt-6 w-full justify-center">
+                  {content.ctaLabel}
+                  <ArrowRight size={16} weight="bold" />
+                </Link>
+              )}
+              </div>
             </div>
           </aside>
         </div>
